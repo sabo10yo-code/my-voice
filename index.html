@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイ・ボイス変換</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f0f2f5; padding-top: 50px; }
+        .btn { width: 80%; max-width: 300px; padding: 15px; margin: 10px; font-size: 18px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; }
+        .gender-btn { background: #007bff; color: white; }
+        .pitch-btn { background: #6c757d; color: white; }
+        #status { font-size: 20px; color: red; font-weight: bold; margin-top: 20px; display: none; }
+    </style>
+</head>
+<body>
+
+    <h1>マイ・ボイス変換</h1>
+
+    <button class="btn gender-btn" onclick="startProcess('female')">👩 女性</button><br>
+    <button class="btn gender-btn" onclick="startProcess('male')">👨 男性</button><br>
+    <button class="btn pitch-btn" onclick="startProcess('high')">🔼 高い</button><br>
+    <button class="btn pitch-btn" onclick="startProcess('low')">🔽 低い</button><br>
+
+    <div id="status">● 2〜3秒 録音中...</div>
+
+    <script>
+        // ElevenLabsと繋ぐためのプログラム（中身はステップ3で完成させます）
+        function startProcess(type) {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            
+            // 2〜3秒マイクから音を拾って、ElevenLabsのAIに送る処理をここに書きます
+            setTimeout(() => {
+                status.style.display = 'none';
+                alert(type + ' の声に変換するリクエストを送りました（仮設定）');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
